@@ -35,7 +35,7 @@
     const insta = cfg.INSTAGRAM ? `<a class="btn btn-claro" href="https://instagram.com/${cfg.INSTAGRAM}" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i> @${cfg.INSTAGRAM}</a>` : "";
     return `
       <div class="final">
-        <div class="final-ilustra"><img src="${BASE}assets/ilustra/nos-adota.webp" alt="Ilustração: Arthur e Zé perguntando 'me adota?'"></div>
+        <div class="final-ilustra"><img src="${BASE}assets/ilustra/nos-adota.webp" alt="Ilustração: Arthur e Zeca perguntando 'me adota?'"></div>
         <h2 class="titulo-mao">Me adota?</h2>
         <p class="lead">Será que o meu lar é com você? Estou em ${cfg.CIDADE}.</p>
         ${jeitoHTML()}

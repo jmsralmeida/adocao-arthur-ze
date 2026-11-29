@@ -75,7 +75,7 @@ window.CAES = {
       },
       {
         titulo: "Minha nova vida",
-        texto: "Hoje divido a caminha com o Zé e a gatinha Mia. E me dou bem até com crianças.",
+        texto: "Hoje divido a caminha com o Zeca e a gatinha Mia. E me dou bem até com crianças.",
         ilustra: "assets/ilustra/sonhadores.webp",
         fotos: ["assets/fotos/arthur-gatinho.webp", "assets/fotos/trio-cama2.webp"],
       },
@@ -95,7 +95,7 @@ window.CAES = {
   },
 
   ze: {
-    nome: "Zé",
+    nome: "Zeca",
     cor: "ze",
     descricao: "o tigradinho",
     gancho: "Foi abandonado, escolheu os próprios resgatadores e agora procura um lar pra sempre.",
@@ -118,7 +118,7 @@ window.CAES = {
     ],
     passos: [
       {
-        titulo: "Oi, eu sou o Zé!",
+        titulo: "Oi, eu sou o Zeca!",
         texto: "Tigradinho, porte médio e companheiro de todas as horas. Minha história começa com um passeio de carro...",
         ilustra: "assets/ilustra/oi.webp",
         fotos: ["assets/fotos/ze-colo.webp"],

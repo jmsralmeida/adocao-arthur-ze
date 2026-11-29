@@ -10,7 +10,7 @@
  *   share              compartilhou (param "method" = whatsapp | instagram | facebook | tiktok | nativo | copiar | baixar)
  *   contato_whatsapp   clicou pra falar com alguém (param "pessoa")
  *   escolher_historia  na home, clicou na história de um dos dois
- *   indicar            na home, clicou em "Indicar o Arthur/Zé"
+ *   indicar            na home, clicou em "Indicar o Arthur/Zeca"
  */
 (function () {
   const cfg = window.CONFIG || {};
@@ -55,7 +55,7 @@
     el.setAttribute("role", "region");
     el.setAttribute("aria-label", "Aviso de cookies");
     el.innerHTML = `
-      <p>🐾 Usamos cookies de estatística (Google Analytics) só pra saber quantas pessoas conheceram o Arthur e o Zé. Nada de anúncios.</p>
+      <p>🐾 Usamos cookies de estatística (Google Analytics) só pra saber quantas pessoas conheceram o Arthur e o Zeca. Nada de anúncios.</p>
       <div><button class="sim">Tudo bem</button><button class="nao">Não quero</button></div>`;
     el.querySelector(".sim").onclick = () => { gravar("sim"); el.remove(); };
     el.querySelector(".nao").onclick = () => {

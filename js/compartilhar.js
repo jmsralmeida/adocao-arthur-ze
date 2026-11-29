@@ -11,7 +11,7 @@ window.Compartilhar = (function () {
     const c = id && window.CAES[id];
     const msg = c
       ? `Oi, ${w.nome}! Vi a história do ${c.nome} no site e tenho interesse em adotar. Podemos conversar? 🐾`
-      : `Oi, ${w.nome}! Vi o site do Arthur e do Zé e quero saber mais sobre a adoção 🐾`;
+      : `Oi, ${w.nome}! Vi o site do Arthur e do Zeca e quero saber mais sobre a adoção 🐾`;
     return `https://wa.me/${w.numero}?text=${encodeURIComponent(msg)}`;
   }
   function botoesWhats(id) {
@@ -251,7 +251,7 @@ window.Compartilhar = (function () {
     for (let y = 10; y < H; y += 26) for (let x = 10; x < W; x += 26) { ctx.beginPath(); ctx.arc(x, y, 2, 0, 7); ctx.fill(); }
     ctx.textAlign = "center"; ctx.fillStyle = "#3A2618";
     ctx.font = '110px "Patrick Hand", cursive';
-    ctx.fillText("Arthur e Zé", W / 2, 300);
+    ctx.fillText("Arthur e Zeca", W / 2, 300);
     ctx.font = '70px "Patrick Hand", cursive';
     ctx.fillText("procuram um lar 🐾", W / 2, 400);
     const [a, z] = await Promise.all([carregar((document.documentElement.dataset.base || "") + "assets/figurinhas/arthur-sentado.webp"), carregar((document.documentElement.dataset.base || "") + "assets/figurinhas/ze-sentado.webp")]);
@@ -271,7 +271,7 @@ window.Compartilhar = (function () {
     return new Promise((ok) => cv.toBlob(ok, "image/jpeg", 0.9));
   }
 
-  const textoSite = () => `Conhece o Arthur e o Zé? 🐾\nDois cachorros resgatados procurando uma família em ${cfg.CIDADE}.\n\n📖 Veja a história deles: ${urlCompart("")}\n\nNão pode adotar? Compartilhar já ajuda muito 💛`;
+  const textoSite = () => `Conhece o Arthur e o Zeca? 🐾\nDois cachorros resgatados procurando uma família em ${cfg.CIDADE}.\n\n📖 Veja a história deles: ${urlCompart("")}\n\nNão pode adotar? Compartilhar já ajuda muito 💛`;
 
   async function compartilharSiteEm(rede, nota) {
     const t = textoSite();
@@ -291,9 +291,9 @@ window.Compartilhar = (function () {
   }
 
   async function compartilharSite() {
-    const t = `Conheça o Arthur e o Zé, dois cachorros resgatados procurando uma família em ${cfg.CIDADE} 🐾\n${urlDo("")}`;
+    const t = `Conheça o Arthur e o Zeca, dois cachorros resgatados procurando uma família em ${cfg.CIDADE} 🐾\n${urlDo("")}`;
     try {
-      if (navigator.share) await navigator.share({ text: t, title: "Arthur e Zé procuram um lar" });
+      if (navigator.share) await navigator.share({ text: t, title: "Arthur e Zeca procuram um lar" });
       else { await copiar(t); toast("Link copiado!"); }
     } catch (e) {}
   }

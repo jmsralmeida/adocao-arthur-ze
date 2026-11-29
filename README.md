@@ -1,6 +1,6 @@
-# Arthur e Zé procuram um lar
+# Arthur e Zeca procuram um lar
 
-Site estático (HTML, CSS e JS puros, sem build) para divulgar a adoção do Arthur e do Zé.
+Site estático (HTML, CSS e JS puros, sem build) para divulgar a adoção do Arthur e do Zeca.
 
 ## Páginas
 - `/` home: escolher a história de um dos dois
@@ -46,7 +46,7 @@ Endereço: https://jmsralmeida.github.io/adocao-arthur-ze/
 
 - Home: https://jmsralmeida.github.io/adocao-arthur-ze/
 - Arthur (QR da plaquinha dele): https://jmsralmeida.github.io/adocao-arthur-ze/arthur/
-- Zé (QR da plaquinha dele): https://jmsralmeida.github.io/adocao-arthur-ze/ze/
+- Zeca (QR da plaquinha dele): https://jmsralmeida.github.io/adocao-arthur-ze/ze/
 
 Na primeira vez, se o workflow falhar no passo de Pages: em Settings → Pages, escolha "Source: GitHub Actions" e rode o workflow de novo.
 
