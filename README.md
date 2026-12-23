@@ -12,6 +12,8 @@ Site estático (HTML, CSS e JS puros, sem build) para divulgar a adoção do Art
 Todo o conteúdo fica em `js/dados.js`:
 - `CONFIG`: endereço do site, cidade, WhatsApp, Instagram
 - `CAES.arthur` / `CAES.ze`: textos de cada passo, fotos, ilustração, vídeo, características (`jeito`) e ficha
+- `adotado` (opcional, dentro do cão): marca o cão como adotado. A página continua no mesmo endereço (o QR não quebra),
+  ganha um aviso no topo e o final vira "Encontrei meu lar", com link pro outro cão. Na home ele vai pro fim com selo de adotado.
 - Trechos entre ⟦ ⟧ são pendências e aparecem em amarelo. Com `MOSTRAR_PENDENTES: false` as linhas pendentes da ficha somem.
 
 ## Compartilhar
@@ -31,6 +33,7 @@ O código fica em `js/analytics.js` (gtag.js direto, sem Tag Manager) e envia:
 | `share` | compartilhou | `cao`, `method` (whatsapp, instagram, facebook, tiktok, nativo, copiar, baixar) |
 | `contato_whatsapp` | clicou pra falar com alguém | `cao`, `pessoa` |
 | `escolher_historia` / `indicar` | cliques na home | `cao` |
+| `conhecer_outro` | na história, clicou pra ir ao outro cão (inclusive pelo aviso de adotado) | `cao`, `destino` |
 
 Os links nos textos compartilhados levam `?utm_source=whatsapp|facebook|compartilhado&utm_medium=compartilhar`,
 então as visitas que vieram de compartilhamento aparecem em Aquisição de tráfego.

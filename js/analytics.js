@@ -11,6 +11,8 @@
  *   contato_whatsapp   clicou pra falar com alguém (param "pessoa")
  *   escolher_historia  na home, clicou na história de um dos dois
  *   indicar            na home, clicou em "Indicar o Arthur/Zeca"
+ *   conhecer_outro     na história, clicou pra ir ao outro cão (param "destino"),
+ *                      inclusive pelo aviso de adotado
  */
 (function () {
   const cfg = window.CONFIG || {};
@@ -92,6 +94,7 @@
       return window.Medir("contato_whatsapp", { pessoa: p ? p.nome : num[1] });
     }
     if (el.id === "btn-card") return window.Medir("abrir_compartilhar");
+    if (el.dataset.destino) return window.Medir("conhecer_outro", { destino: el.dataset.destino });
     if (el.dataset.rede) return compart(redes[el.dataset.rede] || el.dataset.rede); // home
     const doModal = { "r-whats": "whatsapp", "r-insta": "instagram", "r-face": "facebook", "r-tiktok": "tiktok",
       "m-share": "nativo", "m-copiar": "copiar", "m-baixar": "baixar" }[el.id];
