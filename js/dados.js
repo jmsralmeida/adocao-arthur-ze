@@ -24,6 +24,17 @@ window.CAES = {
     cor: "arthur",
     descricao: "o caramelo com preto",
     gancho: "Sobreviveu à rua, foi tratado e agora só quer uma família pra passear junto.",
+    // Quando o cão é adotado, preencha "adotado". A página continua no mesmo endereço
+    // (o QR da plaquinha leva pra cá): a história fica, um aviso aparece no topo e o
+    // final vira "Encontrei meu lar", levando quem chegou até o outro cão.
+    // Pra voltar a mostrar como disponível, apague este bloco.
+    adotado: {
+      aviso: "Fui adotado!",
+      titulo: "Encontrei meu lar! 🏡",
+      texto: "Fui adotado e agora tenho uma família pra chamar de minha. Obrigado a todo mundo que leu e compartilhou a minha história! 💛",
+      gancho: "Sobreviveu à rua, foi tratado e encontrou uma família. Final feliz! 💛",
+      foto: "assets/fotos/arthur-feliz.webp",
+    },
     capa: "assets/fotos/arthur-shopping.webp",
     cardFoto: "assets/fotos/arthur-sorriso.webp",
     // Características em destaque (viram "etiquetas" na ficha e no card de compartilhar)

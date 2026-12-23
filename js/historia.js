@@ -27,7 +27,47 @@
     return h + "</div>";
   }
 
+  // Link pro outro cão (no final da história e no aviso de adotado)
+  function outroHTML() {
+    if (outro.adotado) {
+      return `
+        <a class="outro-cao" href="${BASE}${outroId}/index.html" data-destino="${outroId}">
+          <img src="${abs(outro.capa)}" alt="">
+          <span><small>Leia também</small><strong class="titulo-mao">O final feliz do ${outro.nome} →</strong></span>
+        </a>`;
+    }
+    return `
+      <a class="outro-cao" href="${BASE}${outroId}/index.html" data-destino="${outroId}">
+        <img src="${abs(outro.capa)}" alt="">
+        <span><small>Conheça também</small><strong class="titulo-mao">${outro.nome}, ${outro.descricao} →</strong></span>
+      </a>`;
+  }
+
+  // Final de quem já foi adotado: comemora e leva pro outro cão
+  function adotadoHTML() {
+    const a = cao.adotado;
+    const convite = outro.adotado ? outroHTML() : `
+        <div class="convite-outro tema-${outroId}">
+          <h3 class="titulo-mao">O ${outro.nome} ainda procura um lar</h3>
+          <a class="convite-foto" href="${BASE}${outroId}/index.html" data-destino="${outroId}">
+            <span class="polaroid"><img src="${abs(outro.capa)}" alt="Foto do ${outro.nome}"></span>
+          </a>
+          <p>${outro.gancho || ""}</p>
+          <a class="btn btn-${outroId}" href="${BASE}${outroId}/index.html" data-destino="${outroId}">Conhecer o ${outro.nome} →</a>
+        </div>`;
+    return `
+      <div class="final final-adotado">
+        <div class="final-foto"><span class="polaroid"><img src="${abs(a.foto || cao.cardFoto)}" alt="Foto do ${cao.nome} feliz"></span></div>
+        <p class="selo-adotado">🎉 Adotado</p>
+        <h2 class="titulo-mao">${a.titulo}</h2>
+        <p class="lead">${a.texto}</p>
+        ${convite}
+        <a class="btn btn-claro voltar-home" href="${BASE}index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Voltar para o início</a>
+      </div>`;
+  }
+
   function finalHTML() {
+    if (cao.adotado) return adotadoHTML();
     const ficha = cao.ficha
       .filter(([, v]) => cfg.MOSTRAR_PENDENTES || !v.includes("⟦"))
       .map(([k, v]) => `<div><dt>${k}</dt><dd>${marcar(v)}</dd></div>`).join("");
@@ -46,10 +86,7 @@
           <button class="btn btn-compartilhar" id="btn-card"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Compartilhar o ${cao.nome}</button>
           <p class="nota">Imagem pronta com foto e informações para WhatsApp, Instagram, Facebook e TikTok.</p>
         </div>
-        <a class="outro-cao" href="${BASE}${outroId}/index.html">
-          <img src="${abs(outro.capa)}" alt="">
-          <span><small>Conheça também</small><strong class="titulo-mao">${outro.nome}, ${outro.descricao} →</strong></span>
-        </a>
+        ${outroHTML()}
         <a class="btn btn-claro voltar-home" href="${BASE}index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Voltar para o início</a>
       </div>`;
   }
@@ -70,6 +107,18 @@
       ${p.final ? finalHTML() : `${midiaHTML(p)}<div class="slide-texto"><h2 class="titulo-mao">${p.titulo}</h2><p>${marcar(p.texto)}</p></div>`}
     </section>`).join("");
   $("#slides").appendChild(trilho);
+
+  // Aviso fixo no topo quando o cão já foi adotado (quem chega pelo QR vê na hora)
+  if (cao.adotado) {
+    const aviso = document.createElement(outro.adotado ? "p" : "a");
+    aviso.className = "aviso-adotado";
+    aviso.innerHTML = outro.adotado
+      ? `🎉 <strong>${cao.adotado.aviso}</strong>`
+      : `🎉 <strong>${cao.adotado.aviso}</strong> <span>O ${outro.nome} ainda procura um lar →</span>`;
+    if (!outro.adotado) { aviso.href = `${BASE}${outroId}/index.html`; aviso.dataset.destino = outroId; }
+    $(".story-topo").appendChild(aviso);
+    $("#ver-ficha").textContent = "🎉 Final feliz";
+  }
   $("#progresso").innerHTML = passos.map(() => "<span></span>").join("");
   const slides = [...trilho.children];
   const barras = [...$("#progresso").children];

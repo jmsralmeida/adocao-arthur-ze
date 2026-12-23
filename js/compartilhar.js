@@ -11,7 +11,7 @@ window.Compartilhar = (function () {
     const c = id && window.CAES[id];
     const msg = c
       ? `Oi, ${w.nome}! Vi a história do ${c.nome} no site e tenho interesse em adotar. Podemos conversar? 🐾`
-      : `Oi, ${w.nome}! Vi o site do Arthur e do Zeca e quero saber mais sobre a adoção 🐾`;
+      : `Oi, ${w.nome}! Vi o site do Arthur e do Zeca e quero saber mais sobre a adoção do Zeca 🐾`;
     return `https://wa.me/${w.numero}?text=${encodeURIComponent(msg)}`;
   }
   function botoesWhats(id) {
@@ -251,9 +251,9 @@ window.Compartilhar = (function () {
     for (let y = 10; y < H; y += 26) for (let x = 10; x < W; x += 26) { ctx.beginPath(); ctx.arc(x, y, 2, 0, 7); ctx.fill(); }
     ctx.textAlign = "center"; ctx.fillStyle = "#3A2618";
     ctx.font = '110px "Patrick Hand", cursive';
-    ctx.fillText("Arthur e Zeca", W / 2, 300);
+    ctx.fillText("O Zeca", W / 2, 300);
     ctx.font = '70px "Patrick Hand", cursive';
-    ctx.fillText("procuram um lar 🐾", W / 2, 400);
+    ctx.fillText("procura um lar 🐾", W / 2, 400);
     const [a, z] = await Promise.all([carregar((document.documentElement.dataset.base || "") + "assets/figurinhas/arthur-sentado.webp"), carregar((document.documentElement.dataset.base || "") + "assets/figurinhas/ze-sentado.webp")]);
     const ha = 640, hz = 670;
     const wa = a.width * ha / a.height, wz = z.width * hz / z.height;
@@ -261,8 +261,8 @@ window.Compartilhar = (function () {
     ctx.drawImage(a, gap, 1380 - ha, wa, ha);
     ctx.drawImage(z, gap * 2 + wa - 20, 1380 - hz, wz, hz);
     ctx.font = '800 40px "Nunito", sans-serif';
-    ctx.fillText("Dois resgatados, duas histórias.", W / 2, 1460);
-    ctx.fillText(`Estão em ${cfg.CIDADE}.`, W / 2, 1515);
+    ctx.fillText("O Arthur já foi adotado. Falta o Zeca!", W / 2, 1460);
+    ctx.fillText(`Ele está em ${cfg.CIDADE}.`, W / 2, 1515);
     rr(ctx, 120, 1600, W - 240, 150, 40); ctx.fillStyle = "#FFFBF4"; ctx.fill();
     ctx.fillStyle = "#6B5444"; ctx.font = '700 32px "Nunito", sans-serif';
     ctx.fillText("Conheça a história deles em", W / 2, 1660);
@@ -271,7 +271,7 @@ window.Compartilhar = (function () {
     return new Promise((ok) => cv.toBlob(ok, "image/jpeg", 0.9));
   }
 
-  const textoSite = () => `Conhece o Arthur e o Zeca? 🐾\nDois cachorros resgatados procurando uma família em ${cfg.CIDADE}.\n\n📖 Veja a história deles: ${urlCompart("")}\n\nNão pode adotar? Compartilhar já ajuda muito 💛`;
+  const textoSite = () => `O Arthur foi adotado! 🎉 Agora falta o Zeca 🐾\nO Zeca é um cachorro resgatado procurando uma família em ${cfg.CIDADE}.\n\n📖 Veja a história dele: ${urlCompart("")}\n\nNão pode adotar? Compartilhar já ajuda muito 💛`;
 
   async function compartilharSiteEm(rede, nota) {
     const t = textoSite();
@@ -291,9 +291,9 @@ window.Compartilhar = (function () {
   }
 
   async function compartilharSite() {
-    const t = `Conheça o Arthur e o Zeca, dois cachorros resgatados procurando uma família em ${cfg.CIDADE} 🐾\n${urlDo("")}`;
+    const t = `O Arthur já foi adotado! Agora falta o Zeca, um cachorro resgatado procurando uma família em ${cfg.CIDADE} 🐾\n${urlDo("")}`;
     try {
-      if (navigator.share) await navigator.share({ text: t, title: "Arthur e Zeca procuram um lar" });
+      if (navigator.share) await navigator.share({ text: t, title: "O Zeca procura um lar" });
       else { await copiar(t); toast("Link copiado!"); }
     } catch (e) {}
   }
